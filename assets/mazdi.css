@@ -212,7 +212,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
 }
 
 .clients[data-draggable] { cursor: grab; }
-.clients[data-dragging] { cursor: grabbing; user-select: none; }
+.clients[data-dragging] { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 
 .clients-track, .clients-list { display: flex; width: max-content; }
 .clients-list[aria-hidden="true"] { display: none; }
