@@ -1,0 +1,15 @@
+{
+  "name": "mazdi-corp",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "mazdicorp.com", "custom_domain": true },
+    { "pattern": "*.mazdicorp.com/*", "zone_name": "mazdicorp.com" }
+  ],
+  "build": { "command": "node scripts/build.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash"
+  }
+}

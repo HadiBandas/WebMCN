@@ -40,6 +40,74 @@
   updateLanguageLink();
   addEventListener('hashchange', updateLanguageLink);
 
+  const clients = document.getElementById('client-logos');
+  const clientsToggle = document.querySelector('.clients-toggle');
+  const clientTrack = clients.querySelector('.clients-track');
+  const repeatedClients = clientTrack.firstElementChild.cloneNode(true);
+  repeatedClients.setAttribute('aria-hidden', 'true');
+  clientTrack.append(repeatedClients);
+
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const pauseClientsLabel = clientsToggle.textContent;
+
+  function setClientAnimation(playing) {
+    clients.toggleAttribute('data-playing', playing);
+    clients.tabIndex = playing ? -1 : 0;
+    clientsToggle.textContent = playing ? pauseClientsLabel : clientsToggle.dataset.playLabel;
+    if (playing) clients.scrollLeft = 0;
+  }
+
+  function updateClientMotionPreference() {
+    setClientAnimation(!reducedMotion.matches);
+    clientsToggle.hidden = reducedMotion.matches;
+  }
+
+  updateClientMotionPreference();
+  reducedMotion.addEventListener('change', updateClientMotionPreference);
+  clientsToggle.addEventListener('click', () => setClientAnimation(!clients.hasAttribute('data-playing')));
+
+  let clientDrag;
+  clients.setAttribute('data-draggable', '');
+  clients.addEventListener('dragstart', event => event.preventDefault());
+  clients.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    if (event.pointerType === 'touch' && !clients.hasAttribute('data-playing')) return;
+    clientDrag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  clients.addEventListener('pointermove', event => {
+    if (event.pointerId !== clientDrag?.id) return;
+    const distance = event.clientX - clientDrag.x;
+    if (!clientDrag.active) {
+      if (Math.abs(distance) < 6 || Math.abs(distance) < Math.abs(event.clientY - clientDrag.y)) return;
+      clientDrag.active = true;
+      clientDrag.animation = clientTrack.getAnimations()[0];
+      clientDrag.start = clientDrag.animation?.currentTime ?? clients.scrollLeft;
+      clientDrag.width = repeatedClients.offsetWidth;
+      clients.setPointerCapture(event.pointerId);
+      clients.setAttribute('data-dragging', '');
+    }
+
+    const { animation, start, width } = clientDrag;
+    if (animation && width) {
+      const duration = animation.effect.getTiming().duration;
+      const time = start - distance * duration / width;
+      animation.currentTime = ((time % duration) + duration) % duration;
+    } else {
+      clients.scrollLeft = start - distance;
+    }
+  });
+  function finishClientDrag(event) {
+    if (event.pointerId !== clientDrag?.id) return;
+    clientDrag = undefined;
+    clients.removeAttribute('data-dragging');
+  }
+  clients.addEventListener('pointerup', finishClientDrag);
+  clients.addEventListener('pointercancel', finishClientDrag);
+  clients.addEventListener('lostpointercapture', finishClientDrag);
+  clients.addEventListener('pointerleave', event => {
+    if (!clients.hasPointerCapture(event.pointerId)) finishClientDrag(event);
+  });
+
   const mobileMenu = document.querySelector('.mobile-nav');
   mobileMenu.addEventListener('click', event => {
     if (event.target.closest('nav a')) mobileMenu.open = false;
