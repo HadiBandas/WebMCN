@@ -135,7 +135,8 @@
 
   const filters = document.getElementById('portfolio-filters');
   const filterButtons = Array.from(filters.querySelectorAll('button[data-filter]'));
-  const projects = document.querySelectorAll('.project[data-category]');
+  const portfolioProjects = document.getElementById('portfolio-projects');
+  const projects = portfolioProjects.querySelectorAll('.project[data-category]');
   const projectCount = document.getElementById('portfolio-count');
   const portfolioCta = document.getElementById('portfolio-cta');
   filters.hidden = false;
@@ -143,11 +144,13 @@
     const active = event.target.closest('button[data-filter]');
     if (!active) return;
     const category = active.dataset.filter;
-    portfolioCta.hidden = category !== 'all';
+    const filtered = category !== 'all';
+    portfolioProjects.toggleAttribute('data-filtered', filtered);
+    portfolioCta.hidden = filtered;
     filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
     let shown = 0;
     projects.forEach(project => {
-      project.hidden = category !== 'all' && project.dataset.category !== category;
+      project.hidden = filtered && project.dataset.category !== category;
       if (!project.hidden) shown++;
     });
     projectCount.textContent = shown + ' ' + (shown === 1 ? words.project : words.projects);

@@ -387,6 +387,79 @@ header .header-inner {
 .hero .lead { max-width: 48ch; }
 .service-detail .service-intro { margin-bottom: .8rem; }
 .service-details { margin-top: 1.6rem; }
+#exp { max-width: none; }
+.projects {
+  --project-gap: clamp(1rem, 2.1vw, 1.5rem);
+  align-items: stretch;
+  gap: var(--project-gap);
+}
+
+.featured-projects, .featured-project-stack { display: contents; }
+.project { display: flex; flex-direction: column; }
+.project-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: start;
+  gap: .6rem;
+  min-width: 0;
+  padding: clamp(.9rem, 1.75vw, 1.35rem);
+}
+.project-info .eyebrow, .project-info .project-note { margin: 0; }
+.project h3 { overflow-wrap: anywhere; }
+.projects:not([data-filtered]) .featured-primary h3 { font-size: clamp(1.35rem, 2.6vw, 2rem); }
+.project .more-photos { width: 100%; margin-top: auto; }
+.project .more-photos summary { min-height: 32px; }
+.project .photo-btn:focus-visible { outline: 2px solid var(--ac); outline-offset: -3px; }
+
+@media (min-width: 680px) {
+  .projects:not([data-filtered]) .featured-projects {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--project-gap);
+  }
+  .projects:not([data-filtered]) .featured-project-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--project-gap);
+    min-width: 0;
+  }
+}
+
+@media (min-width: 960px) {
+  .projects:not([data-filtered]) .featured-projects {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+  .projects:not([data-filtered]) .featured-project-stack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .projects:not([data-filtered]) .featured-project-stack .project-cover img { aspect-ratio: 2.2; }
+  .projects:not([data-filtered]) .featured-project-stack .project-info {
+    gap: .35rem;
+    padding: .8rem 1rem;
+  }
+  .projects:not([data-filtered]) .featured-project-stack h3 {
+    font-size: clamp(1rem, 1.4vw, 1.25rem);
+  }
+  .projects:not([data-filtered]) .featured-project-stack .more-photos { padding-top: .45rem; }
+  .projects:not([data-filtered]) .featured-primary .project-cover {
+    position: relative;
+    flex: 1 0 auto;
+    aspect-ratio: 16 / 10;
+  }
+  .projects:not([data-filtered]) .featured-primary .project-cover .photo-btn {
+    position: absolute;
+    inset: 0;
+  }
+  .projects:not([data-filtered]) .featured-primary .project-cover img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .projects:not([data-filtered]) .featured-primary .project-info { flex: 0 0 auto; }
+  .featured-projects:has(.more-photos[open]) { align-items: start; }
+}
+
 .portfolio-cta {
   grid-column: 1 / -1;
   display: flex;
@@ -451,10 +524,6 @@ header .header-inner {
     grid-template-areas: "opening brief" "legal brief";
     column-gap: clamp(2rem, 6vw, 5rem);
   }
-}
-
-@media (min-width: 680px) and (max-width: 1059px) {
-  .portfolio-cta { grid-column: auto; }
 }
 
 @media (max-width: 1000px) {
