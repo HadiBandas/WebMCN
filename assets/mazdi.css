@@ -249,7 +249,7 @@ footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
 .client-logo-frame { display: grid; width: 100%; place-items: center; }
 .client-logo-frame img { width: 100%; }
 .client-logo-monochrome { filter: invert(var(--reverse-ink)); }
-.client-logo-trivara img { filter: url(#trivara-background-key) invert(var(--reverse-ink)); }
+.client-logo-trivara img { filter: invert(var(--reverse-ink)); }
 .client-logo-mandiri { filter: brightness(var(--client-logo-brightness)); }
 
 @keyframes client-logo-scroll {
